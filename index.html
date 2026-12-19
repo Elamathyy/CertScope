@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CertScope | Certificate Screening</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#check" aria-label="CertScope home"><span class="mark" aria-hidden="true">≋</span>CertScope</a>
+      <nav aria-label="Workspace">
+        <a class="active" href="#check" data-page="check" aria-current="page">Screening</a>
+        <a href="#reference" data-page="reference">Reference set</a>
+        <a href="#evaluation" data-page="evaluation">Evaluation</a>
+      </nav>
+      <span class="local"><i></i> Local workspace</span>
+    </div>
+  </header>
+  <main class="bounds">
+    <section class="hero">
+      <div class="hero-copy"><p class="kicker">TAMIL NADU COMMUNITY CERTIFICATES</p><h1>Certificate screening</h1><p>Review a certificate for unusual text, layout, or visual features using a reference set of genuine documents.</p></div>
+      <div class="model-card"><span class="status-icon" aria-hidden="true">◎</span><div><strong id="model-state">Preparing references</strong><p id="model-detail">Loading the local screening model</p></div></div>
+    </section>
+
+    <section id="check" class="page">
+      <div class="section-heading"><div><h2>Screen a document</h2><p>Choose a certificate to see its anomaly score and evidence.</p></div></div>
+      <div class="workspace-grid">
+        <article class="panel input-panel">
+          <h3>Certificate file</h3>
+          <label id="drop" class="drop" tabindex="0" for="document">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong id="file-name">Drop your certificate here</strong>
+            <span id="file-detail">PDF, JPG, PNG or WebP · up to 20 MB</span>
+            <span class="browse">Browse files</span>
+          </label>
+          <input class="visually-hidden" id="document" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp">
+          <button class="primary" id="analyze" disabled>Analyze certificate <span aria-hidden="true">↗</span></button>
+          <p id="screen-error" class="error" role="alert" hidden></p>
+          <p class="privacy"><span aria-hidden="true">◈</span> Files are processed in memory on this device.</p>
+        </article>
+        <article class="panel review-panel">
+          <div class="review-head"><h3>Screening result</h3><span id="result-indicator" class="pill">Awaiting document</span></div>
+          <div id="empty-state" class="empty-state"><div class="paper-symbol" aria-hidden="true"><span></span><span></span><span></span></div><h4>No document analyzed</h4><p>The anomaly score and highlighted regions will appear here.</p></div>
+          <div id="result" hidden aria-live="polite">
+            <h4 id="verdict" class="verdict"></h4>
+            <p id="result-note" class="result-note"></p>
+            <div class="score-row"><div><span>Anomaly score</span><strong id="score-value">—</strong></div><div><span>Review cutoff</span><strong id="threshold-value">—</strong></div><div><span>Processing time</span><strong id="duration-value">—</strong></div></div>
+            <div class="bar" aria-hidden="true"><div id="score-bar"></div><i id="threshold-bar"></i></div>
+            <div class="review-actions">
+              <label id="page-control" hidden>Page <select id="page-picker"></select></label>
+              <button class="secondary" id="view-explanation">Why this result? <span aria-hidden="true">↓</span></button>
+              <button class="secondary" id="export-screen">Export summary</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <section class="evidence-area" id="evidence" hidden>
+        <div class="section-heading"><div><h2 id="explanation-heading" tabindex="-1">Explainable AI</h2><p>Highlighted regions differ most from the reference layout.</p></div><label class="toggle"><input id="overlays" type="checkbox" checked> Show highlights</label></div>
+        <div class="workspace-grid evidence-grid">
+          <article class="panel preview-panel"><div id="preview-wrap"><img id="preview" alt="Local preview of the selected certificate"><div id="regions" aria-hidden="true"></div></div></article>
+          <div class="evidence-side">
+            <article class="panel"><h3>Signal breakdown</h3><p id="strongest-signal"></p><div id="signals"></div><p id="labels" class="small"></p></article>
+            <article class="panel"><h3>Authentication signals</h3><div id="auth"></div><p class="small">A readable QR or embedded signature field is a document feature. Its validity requires official verification.</p></article>
+            <article class="panel"><h3>Reference guidance</h3><div id="references"></div></article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="reference" class="page" hidden>
+      <div class="section-heading"><div><h2>Reference set</h2><p>See which files contribute to the screening model.</p></div></div>
+      <div class="workspace-grid">
+        <article class="panel"><h3>Dataset inventory</h3><div id="inventory" aria-live="polite" class="inventory"></div><p class="small">Candidate pages are screened for a Community Certificate heading. The pilot treats these as genuine based on the source archive. Confirm authenticity and consent before relying on them as research references.</p></article>
+        <article class="panel"><h3>Replace reference archive</h3><p>Choose a ZIP of verified genuine Community Certificates. PDFs and images are read directly from the archive.</p><label class="file-action" for="reference-file">Choose reference ZIP</label><input id="reference-file" type="file" accept=".zip" class="visually-hidden"><p class="small" id="reference-name">Up to 500 files and 150 MB.</p><button class="primary" id="train" disabled>Prepare references</button><p id="reference-error" class="error" role="alert" hidden></p></article>
+      </div>
+      <article class="panel method"><h3>How screening works</h3><ol><li><strong>Read the page.</strong> Local OCR extracts text positions and document labels. A frozen Vision Transformer extracts visual features.</li><li><strong>Learn from genuine references.</strong> The model builds a visual and layout profile. Separate genuine examples set the review cutoff.</li><li><strong>Compare and explain.</strong> Each signal contributes to an anomaly score. The preview marks local layout differences and links to official guidance.</li></ol></article>
+    </section>
+
+    <section id="evaluation" class="page" hidden>
+      <div class="section-heading"><div><h2>Evaluate the model</h2><p>Measure performance on independent, labeled documents.</p></div></div>
+      <div class="workspace-grid">
+        <article class="panel"><h3>Pilot check</h3><div id="pilot" aria-live="polite">Waiting for the reference set.</div><p class="small">A small genuine holdout can show false alarms. Testing forgery detection requires a separate labeled set with altered documents.</p></article>
+        <article class="panel"><h3>Labeled evaluation ZIP</h3><p>Put independent samples in <code>genuine/</code> and <code>altered/</code> folders at the ZIP root. Keep original documents and their variants out of the reference archive.</p><label class="file-action" for="evaluation-file">Choose evaluation ZIP</label><input id="evaluation-file" type="file" accept=".zip" class="visually-hidden"><p class="small" id="evaluation-name">Up to 200 files and 150 MB.</p><button class="primary" id="evaluate" disabled>Run evaluation</button><p id="evaluation-error" class="error" role="alert" hidden></p></article>
+      </div>
+      <article class="panel method" id="evaluation-result" hidden><div class="review-head"><h3>Evaluation results</h3><button class="secondary" id="export-evaluation">Export metrics</button></div><p id="eval-summary"></p><div class="table-wrap"><table><thead><tr><th>Model</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody id="metric-rows"></tbody></table></div></article>
+    </section>
+    <footer><span>CertScope · Local research prototype</span><a href="https://tnedistrict.tn.gov.in/mislogin/VerifyCerti.xhtml" target="_blank" rel="noopener noreferrer">Official certificate verification ↗</a></footer>
+  </main>
+</body>
+</html>
