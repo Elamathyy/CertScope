@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CertScope | Visual demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a class="brand" href="#screen"><span class="mark">≋</span>CertScope</a><nav><a href="#screen" class="active">Screening</a><a href="#explanation">Explainable AI</a><a href="#about">About</a></nav><span class="local"><i></i> Visual demo</span></div></header>
+<main class="bounds">
+<section class="hero"><div class="hero-copy"><p class="kicker">TAMIL NADU COMMUNITY CERTIFICATES</p><h1>Certificate screening</h1><p>Explore how CertScope presents screening results and supporting evidence.</p></div><div class="model-card"><span class="status-icon">◎</span><div><strong>Interactive preview</strong><p>Fictional example</p></div></div></section>
+<section id="screen"><div class="section-heading"><div><h2>Screen a document</h2><p>Explore a recorded example of the review screen.</p></div></div>
+<div class="workspace-grid">
+<article class="panel input-panel"><h3>Certificate file</h3><div class="drop"><span class="upload-icon">▤</span><strong>Fictional test sample</strong><span>Demonstration image</span></div><a class="primary demo-button" href="#explanation">View explanation ↓</a><p class="privacy">◈ This demo does not upload or analyze files.</p></article>
+<article class="panel review-panel"><div class="review-head"><h3>Screening result</h3><span class="pill">Example result</span></div><h4 class="verdict review">Suspicious certificate</h4><p class="result-note">Illustrative score above the review cutoff. Review the evidence and verify through the official service.</p><div class="score-row"><div><span>Anomaly score</span><strong>2.768</strong></div><div><span>Review cutoff</span><strong>0.917</strong></div><div><span>Result</span><strong>Review</strong></div></div><div class="bar"><div style="width:90%"></div><i style="left:32%"></i></div><div class="review-actions"><a class="secondary" href="#explanation">Why this result? ↓</a></div></article>
+</div></section>
+<section id="explanation" class="evidence-area"><div class="section-heading"><div><h2>Explainable AI</h2><p>See where the example differs from the reference layout.</p></div><label class="toggle"><input type="checkbox" id="highlights" checked> Show highlights</label></div>
+<div class="workspace-grid evidence-grid"><article class="panel preview-panel"><div id="preview-wrap"><img src="sample.png" alt="Fictional test certificate"><div id="regions"><i style="left:6%;top:5%;width:88%;height:14%"></i><i style="left:12%;top:42%;width:76%;height:12%"></i></div></div></article>
+<div class="evidence-side"><article class="panel"><h3>Signal breakdown</h3><p>Visual features show the largest example difference.</p><div class="signal"><span>Visual features (ViT)</span><strong>2.492</strong></div><div class="signal"><span>Document layout</span><strong>Review</strong></div><p class="small">Highlights are illustrative. Run the local app for measured evidence.</p></article><article class="panel"><h3>Official verification</h3><p>A screening result requires official verification.</p><a href="https://tnedistrict.tn.gov.in/mislogin/VerifyCerti.xhtml" target="_blank" rel="noopener">Open e-District verification ↗</a></article></div></div></section>
+<section id="about" class="panel method"><h2>About this demo</h2><p>The website shows a fictional example. Actual screening, reference preparation and evaluation require the Windows application in the repository.</p></section>
+<footer>CertScope · Research prototype</footer>
+</main></body></html>
