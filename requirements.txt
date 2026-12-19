@@ -1,0 +1,6 @@
+numpy>=2,<3
+Pillow>=11,<14
+pypdf>=5,<8
+pypdfium2>=4,<6
+onnxruntime==1.32.0
+zxing-cpp==3.2.0.post1
