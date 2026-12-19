@@ -10,7 +10,7 @@ The GitHub Pages site in `docs/` is an interactive, fictional example of the int
 
 Install Python 3.12 on Windows and ensure the Python launcher (`py`) is available. Double-click `Start CertScope.cmd` to install dependencies and start the app. Alternatively, run `py -3.12 -m pip install -r requirements.txt` and `py -3.12 app.py` from this folder.
 
-In the app, open Reference set and choose a ZIP of verified genuine documents you have permission to use. You can also start with `py -3.12 app.py --archive "path-to-reference.zip"`. Windows OCR must be available. The included ONNX model is used locally. No certificate dataset is included.
+In the app, open Reference set and choose a ZIP of verified genuine documents you have permission to use. You can also start with `py -3.12 app.py --archive "path-to-reference.zip"`. Windows OCR must be available. The app assembles the included ONNX model from the 29 files in `resources/model-parts/` on first launch. The model is used locally. No certificate dataset is included.
 
 ## Method
 
