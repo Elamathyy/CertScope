@@ -227,6 +227,9 @@ def main():
     parser.add_argument('--port', type=int, default=8767)
     parser.add_argument('--no-browser', action='store_true')
     opts = parser.parse_args()
+    if opts.model == HERE / 'resources' / 'vit-features.onnx' and not opts.model.is_file():
+        from prepare_model import ensure_model
+        ensure_model()
     app = Application(opts.model)
     try:
         server = LocalServer(('127.0.0.1', opts.port), Request)
